@@ -3,12 +3,6 @@
 (function () {
   'use strict';
 
-  const blockStart = performance.now();
-  while (performance.now() - blockStart < 550) { /* parse + execution cost */ }
-
-  const blockStart = performance.now();
-  while (performance.now() - blockStart < 550) { /* parse + execution cost */ }
-
   // Expose $ global — main.js uses this for DOM queries and $.ajax calls
   window.$ = function (selector) {
     if (typeof selector === 'function') {

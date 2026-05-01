@@ -210,7 +210,7 @@ img {
   width: 100%;
   object-fit: cover;
   object-position: center 30%;
-  min-height: 340px;
+  min-height: 400px;
   max-height: 520px;
 }
 
@@ -272,54 +272,6 @@ img {
 .hero-content .cta-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-/* ── Hero Carousel (swap-in variant — see docs/lcp.md #problem-5) ─────────── */
-.hero-carousel {
-  position: relative;
-  overflow: hidden;
-  min-height: 420px;
-  background: #e2e8f0;
-}
-
-.carousel-track {
-  display: flex;
-  height: 420px;
-}
-
-.carousel-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  display: none;
-}
-
-.carousel-slide.active {
-  display: block;
-}
-
-.carousel-prev,
-.carousel-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  font-size: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-}
-
-.carousel-prev {
-  left: 16px;
-}
-.carousel-next {
-  right: 16px;
 }
 
 /* ── Page Layout ──────────────────────────────────────────── */
@@ -427,7 +379,6 @@ img {
   outline: none;
   cursor: pointer;
 }
-
 
 #sidebarAd {
   margin-top: 20px;

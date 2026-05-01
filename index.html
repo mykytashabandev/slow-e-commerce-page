@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TechMart — Electronics & Gadgets</title>
 
-    <script src="analytics.js"></script>
+    <script src="analytics.js" async></script>
 
     <link rel="stylesheet" href="style.css" />
 
-    <script src="vendor.js"></script>
+    <script src="vendor.js" defer></script>
   </head>
 
   <body>
@@ -52,9 +52,15 @@
       aria-label="Promotional hero banner"
     >
       <img
-        src="https://picsum.photos/1400/520?random=42"
+        src="https://picsum.photos/1400/520.webp?random=42"
+        srcset="
+          https://picsum.photos/400/150.webp?random=42   400w,
+          https://picsum.photos/800/300.webp?random=42   800w,
+          https://picsum.photos/1400/520.webp?random=42 1400w
+        "
+        sizes="(max-width: 768px) 100vw, 1280px"
         alt="Summer Sale — Up to 50% off Electronics"
-        loading="lazy"
+        fetchpriority="high"
         class="hero-img"
         id="heroImage"
       />
@@ -71,18 +77,6 @@
         </button>
       </div>
     </section>
-
-    <!--
-    Carousel variant (swap-in to demonstrate JS-initialized hero LCP problem):
-    Comment out .hero-section above, uncomment this, and uncomment carouselInit()
-    in main.js to see how JS-injected <img> tags delay LCP. See docs/lcp.md #problem-5.
-
-  <section class="hero-carousel" id="hero-carousel" aria-label="Promotional carousel">
-    <div class="carousel-track" id="carouselTrack"></div>
-    <button class="carousel-prev" aria-label="Previous slide">&#8249;</button>
-    <button class="carousel-next" aria-label="Next slide">&#8250;</button>
-  </section>
-  -->
 
     <!-- ── Page Body ───────────────────────────────────────────────── -->
     <div class="page-body">

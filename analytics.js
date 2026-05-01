@@ -23,12 +23,6 @@
   };
   window._hjSettings = { hjid: 1234567, hjsv: 6 };
 
-  const blockStart = performance.now();
-  while (performance.now() - blockStart < 350) { /* container evaluation */ }
-
-  const blockStart = performance.now();
-  while (performance.now() - blockStart < 350) { /* container evaluation */ }
-
   // Facebook Pixel (fired as inline tag by GTM)
   window.fbq = window.fbq || function () {
     (window.fbq.q = window.fbq.q || []).push(arguments);

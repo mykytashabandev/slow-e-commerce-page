@@ -2,18 +2,24 @@
 'use strict';
 
 window.addEventListener('load', function initChatWidget() {
-  var t = performance.now();
-  while (performance.now() - t < 380) { /* chat widget initialization */ }
+  requestIdleCallback(function () {
+    var t = performance.now();
+    while (performance.now() - t < 380) { /* chat widget initialization */ }
+  }, { timeout: 3000 });
 });
 
 window.addEventListener('load', function initPersonalization() {
-  var t = performance.now();
-  while (performance.now() - t < 290) { /* personalization engine */ }
+  requestIdleCallback(function () {
+    var t = performance.now();
+    while (performance.now() - t < 290) { /* personalization engine */ }
+  }, { timeout: 3000 });
 });
 
 window.addEventListener('load', function initReviewWidget() {
-  var t = performance.now();
-  while (performance.now() - t < 230) { /* review widget initialization */ }
+  requestIdleCallback(function () {
+    var t = performance.now();
+    while (performance.now() - t < 230) { /* review widget initialization */ }
+  }, { timeout: 3000 });
 });
 
 // ── Product Data ──────────────────────────────────────────────────────────────
@@ -70,7 +76,7 @@ function createProductCardHTML(product) {
     ? '<span class="in-stock-badge">In stock</span>'
     : '';
   const cartBtn = product.inStock
-    ? `<button class="add-to-cart" data-id="${product.id}">Add to Cart</button>`
+    ? `<button class="add-to-cart">Add to Cart</button>`
     : `<span class="out-of-stock">Out of stock</span>`;
 
   return `
@@ -408,7 +414,7 @@ function promoBannerInit() {
 
     banner.querySelector('.banner-close').addEventListener('click', () => banner.remove());
 
-    const hero = document.getElementById('hero') || document.getElementById('hero-carousel');
+    const hero = document.getElementById('hero');
     if (hero && hero.parentNode) {
       hero.parentNode.insertBefore(banner, hero);
     }
@@ -438,42 +444,6 @@ function alsoBoughtInit() {
       anchor.parentNode.insertBefore(section, anchor);
     }
   }, 2500);
-}
-
-// ── Carousel (swap-in LCP variant) ───────────────────────────────────────────
-// See docs/lcp.md #problem-5 and index.html carousel comment for activation steps.
-function carouselInit() {
-  const track = document.getElementById('carouselTrack');
-  if (!track) return;
-
-  const slides = [
-    { src: 'https://picsum.photos/1400/520?random=42', alt: 'Summer Sale — Up to 50% off' },
-    { src: 'https://picsum.photos/1400/520?random=43', alt: 'New Arrivals — Shop the latest tech' },
-    { src: 'https://picsum.photos/1400/520?random=44', alt: 'Top Brands — Premium quality guaranteed' },
-  ];
-
-  slides.forEach((slide, i) => {
-    const img = document.createElement('img');
-    img.src = slide.src;
-    img.alt = slide.alt;
-    img.loading = 'eager';
-    img.className = 'carousel-slide' + (i === 0 ? ' active' : '');
-    track.appendChild(img);
-  });
-
-  let current = 0;
-  const prev = document.querySelector('.carousel-prev');
-  const next = document.querySelector('.carousel-next');
-
-  function goTo(index) {
-    const slides = track.querySelectorAll('.carousel-slide');
-    slides[current].classList.remove('active');
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add('active');
-  }
-
-  if (prev) prev.addEventListener('click', () => goTo(current - 1));
-  if (next) next.addEventListener('click', () => goTo(current + 1));
 }
 
 // ── Price Range ───────────────────────────────────────────────────────────────
@@ -572,7 +542,4 @@ document.addEventListener('DOMContentLoaded', function () {
   initCartInteractions();
   promoBannerInit();
   alsoBoughtInit();
-
-  // Uncomment to activate JS carousel LCP variant (see docs/lcp.md #problem-5):
-  // carouselInit();
 });

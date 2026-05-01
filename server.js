@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
-const TTFB_DELAY = 600; // ms — delay on the main HTML document only
+const TTFB_DELAY = 0; // ms — delay on the main HTML document only
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
