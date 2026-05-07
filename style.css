@@ -38,6 +38,10 @@ img {
 }
 
 /* ── Promo Banner (injected by main.js after A/B variant resolves) ─────────── */
+.promo-banner-slot {
+  min-height: 63px;
+}
+
 .promo-banner {
   background: linear-gradient(90deg, #c53030, #e53e3e);
   color: #fff;

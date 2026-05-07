@@ -81,7 +81,7 @@ function createProductCardHTML(product) {
 
   return `
     <div class="product-card" data-product-id="${product.id}">
-      <img src="${product.image}" alt="${product.name}" loading="eager">
+      <img src="${product.image}" alt="${product.name}" loading="eager" width="300" height="300">
       <div class="gallery-thumbnails" id="thumbs-${product.id}">
         <div class="thumbnail active" data-full="${product.image}" data-index="0">
           <img src="${product.image}" alt="view 1">
@@ -184,10 +184,10 @@ function initSearch() {
 
     const results = PRODUCTS.filter(p => {
       return p.name.toLowerCase().includes(query) ||
-             p.brand.toLowerCase().includes(query) ||
-             p.category.toLowerCase().includes(query) ||
-             String(p.price).includes(query) ||
-             p.color.toLowerCase().includes(query);
+        p.brand.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query) ||
+        String(p.price).includes(query) ||
+        p.color.toLowerCase().includes(query);
     });
 
     const grid = document.getElementById('productGrid');
@@ -214,11 +214,11 @@ function initSort() {
     const productsToSort = filteredProducts.slice();
 
     switch (sortBy) {
-      case 'price-asc':  productsToSort.sort((a, b) => a.price - b.price); break;
+      case 'price-asc': productsToSort.sort((a, b) => a.price - b.price); break;
       case 'price-desc': productsToSort.sort((a, b) => b.price - a.price); break;
-      case 'rating':     productsToSort.sort((a, b) => b.rating - a.rating); break;
-      case 'name':       productsToSort.sort((a, b) => a.name.localeCompare(b.name)); break;
-      case 'reviews':    productsToSort.sort((a, b) => b.reviewCount - a.reviewCount); break;
+      case 'rating': productsToSort.sort((a, b) => b.rating - a.rating); break;
+      case 'name': productsToSort.sort((a, b) => a.name.localeCompare(b.name)); break;
+      case 'reviews': productsToSort.sort((a, b) => b.reviewCount - a.reviewCount); break;
     }
 
     const grid = document.getElementById('productGrid');
@@ -404,20 +404,21 @@ function promoBannerInit() {
       '🎁 Buy 2 get 1 FREE on all Accessories — Limited time offer',
     ];
 
-    const banner = document.createElement('div');
-    banner.className = 'promo-banner';
-    banner.setAttribute('role', 'alert');
-    banner.innerHTML = `
+    const slot = document.querySelector('.promo-banner-slot');
+    if (!slot) return;
+
+    slot.className = 'promo-banner';
+    slot.setAttribute('role', 'alert');
+    slot.style.minHeight = '';
+    slot.innerHTML = `
       <span>${promos[Math.floor(Math.random() * promos.length)]}</span>
       <button class="banner-close" aria-label="Close promotion banner">×</button>
     `;
 
-    banner.querySelector('.banner-close').addEventListener('click', () => banner.remove());
-
-    const hero = document.getElementById('hero');
-    if (hero && hero.parentNode) {
-      hero.parentNode.insertBefore(banner, hero);
-    }
+    slot.querySelector('.banner-close').addEventListener('click', () => {
+      slot.innerHTML = '';
+      slot.className = '';
+    });
   }, 1500);
 }
 
