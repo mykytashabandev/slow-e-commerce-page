@@ -135,7 +135,7 @@ function renderProducts(products) {
 }
 
 // ── Filters ───────────────────────────────────────────────────────────────────
-function applyFilters() {
+async function applyFilters() {
   const checkedBrands = Array.from(document.querySelectorAll('.filter-brand:checked'))
     .map(cb => cb.value);
   const checkedColors = Array.from(document.querySelectorAll('.filter-color:checked'))
@@ -151,13 +151,9 @@ function applyFilters() {
     return true;
   });
 
-  const grid = document.getElementById('productGrid');
-  grid.innerHTML = '';
+  await scheduler.yield();
 
-  const slice = filteredProducts.slice(0, 24);
-  for (let i = 0; i < slice.length; i++) {
-    grid.innerHTML += createProductCardHTML(slice[i]);
-  }
+  const grid = document.getElementById('productGrid');
 
   if (filteredProducts.length === 0) {
     grid.innerHTML = `
@@ -166,6 +162,8 @@ function applyFilters() {
         <p>No products match your filters.</p>
       </div>
     `;
+  } else {
+    grid.innerHTML = filteredProducts.slice(0, 24).map(createProductCardHTML).join('');
   }
 
   const count = document.getElementById('resultCount');
@@ -232,7 +230,7 @@ function initSort() {
 }
 
 // ── Add to Cart ───────────────────────────────────────────────────────────────
-function handleAddToCart(productId) {
+async function handleAddToCart(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product || !product.inStock) return;
 
@@ -241,6 +239,7 @@ function handleAddToCart(productId) {
 
   button.disabled = true;
 
+  await scheduler.yield()
   // Synchronous inventory + promotion eligibility check
   const checkStart = performance.now();
   while (performance.now() - checkStart < 180) { /* availability check */ }
